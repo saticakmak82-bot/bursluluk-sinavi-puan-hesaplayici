@@ -1,0 +1,403 @@
+<!--
+HOS GELDINIZ! Bu siteyi GitHub Pages üzerinde yayinlamak icin:
+1. GitHub hesabinizda yeni bir repository (depo) olusturun (örnegin: bursluluk-hesaplayici).
+2. Bu `index.html` dosyasini o repository'ye yükleyin.
+3. Repository ayarlarindan (Settings) "Pages" sekmesine gidin.
+4. "Build and deployment" kisminda "Branch" olarak `main` (veya `master`) secin ve "Save" deyin.
+5. Bir kac dakika icinde siteniz `kullaniciadi.github.io/bursluluk-hesaplayici` adresinde yayinlanacaktir!
+-->
+<!DOCTYPE html>
+
+<html lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#747779",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed-variant": "#4a00a4",
+                    "on-background": "#2c2f31",
+                    "on-tertiary-container": "#3f008e",
+                    "inverse-on-surface": "#9a9d9f",
+                    "on-secondary-fixed": "#004841",
+                    "tertiary-fixed": "#c0a0ff",
+                    "primary-container": "#9895ff",
+                    "secondary-fixed": "#89f5e7",
+                    "on-surface-variant": "#595c5e",
+                    "on-tertiary": "#f8f0ff",
+                    "outline-variant": "#abadaf",
+                    "surface-variant": "#d9dde0",
+                    "primary-dim": "#4136c8",
+                    "tertiary-fixed-dim": "#b48fff",
+                    "on-primary-fixed": "#000000",
+                    "surface-tint": "#4e44d4",
+                    "error-container": "#f74b6d",
+                    "inverse-surface": "#0b0f10",
+                    "on-primary": "#f5f1ff",
+                    "background": "#f5f7f9",
+                    "primary-fixed-dim": "#8985ff",
+                    "surface-container": "#e5e9eb",
+                    "on-secondary-container": "#005c54",
+                    "on-primary-container": "#15007d",
+                    "error-dim": "#a70138",
+                    "tertiary": "#702ae1",
+                    "on-surface": "#2c2f31",
+                    "error": "#b41340",
+                    "on-primary-fixed-variant": "#1c0098",
+                    "on-error": "#ffefef",
+                    "surface": "#f5f7f9",
+                    "secondary-dim": "#005a52",
+                    "tertiary-dim": "#6411d5",
+                    "secondary": "#00675e",
+                    "primary": "#4e44d4",
+                    "tertiary-container": "#c0a0ff",
+                    "on-secondary-fixed-variant": "#00675e",
+                    "surface-container-highest": "#d9dde0",
+                    "surface-bright": "#f5f7f9",
+                    "primary-fixed": "#9895ff",
+                    "inverse-primary": "#8681ff",
+                    "on-error-container": "#510017",
+                    "on-tertiary-fixed": "#200051",
+                    "on-secondary": "#bffff5",
+                    "surface-dim": "#d0d5d8",
+                    "surface-container-low": "#eef1f3",
+                    "secondary-fixed-dim": "#7ae7d8",
+                    "secondary-container": "#89f5e7",
+                    "surface-container-high": "#dfe3e6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "display": ["Plus Jakarta Sans"],
+                    "body": ["Be Vietnam Pro"],
+                    "label": ["Be Vietnam Pro"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-hero-gradient {
+            background: linear-gradient(135deg, #4e44d4 0%, #9895ff 100%);
+        }
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #d9dde0;
+            border-radius: 9999px;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #4e44d4;
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -7px;
+            box-shadow: 0 0 10px rgba(78, 68, 212, 0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+<!-- Top AppBar -->
+<header class="bg-[#f5f7f9] text-[#4e44d4] docked full-width top-0 z-40">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-screen-xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-2xl">school</span>
+<span class="font-['Plus_Jakarta_Sans'] font-extrabold text-[#4e44d4] tracking-tight text-xl">Bursluluk Puan</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="close up portrait of a smiling young student wearing a modern hoodie in a bright environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCmOjIjxXubZ_ZpskRoM2gWbVCfAN-VNNSpbaTQfQZOAnLaPTgWE5C-y9qqiZk1UqDFSEMT7TCHkanwOHEX7X4VeBCnO270PIMbipCZG4D5XX-0-4k2GtkWpuevD0nw2VWOAP6DyNIxhIJoDie5iDg79l39ZPK42cBXApp7Ajb21XMkui3n-_13P4zKM7xDWbfir-rO916nKN1zGwl78onYKMHq7-YIfnDJEVWUpk991C5ldn_ITBvyYkg13uO10iFcjaAQEVtVY8"/>
+</div>
+</div>
+</header>
+<main class="max-w-screen-xl mx-auto px-6 mt-8">
+<!-- Hero Section -->
+<section class="relative overflow-hidden rounded-[2rem] bg-hero-gradient p-8 md:p-12 mb-12 text-on-primary">
+<div class="relative z-10 max-w-2xl">
+<h1 class="text-4xl md:text-5xl font-extrabold mb-4 leading-tight tracking-tight">Geleceğini Şekillendir</h1>
+<p class="text-lg md:text-xl opacity-90 font-medium">Sınav netlerini girerek tahmini bursluluk puanını anında öğren. Başarıya giden yolda ilk adımı bugün at.</p>
+<div class="mt-8 flex gap-4">
+<div class="bg-white/20 backdrop-blur-md px-4 py-2 rounded-full flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="text-sm font-semibold">2024 Güncel Katsayılar</span>
+</div>
+</div>
+</div>
+<div class="absolute -right-20 -bottom-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+<div class="absolute right-12 top-1/2 -translate-y-1/2 hidden lg:block opacity-20">
+<span class="material-symbols-outlined text-[12rem]" style="font-variation-settings: 'FILL' 1;">calculate</span>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+<!-- Subject Input Cards (Bento-ish Grid) -->
+<div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Türkçe -->
+<div class="bg-surface-container-lowest p-6 rounded-3xl shadow-[0px_4px_20px_rgba(44,47,49,0.04)] border-t-4 border-primary">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+</div>
+<h3 class="text-xl font-bold font-headline">Türkçe</h3>
+</div>
+<div class="space-y-8">
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<label class="text-sm font-bold text-on-surface-variant uppercase tracking-wider">Doğru Sayısı</label>
+<span class="text-lg font-extrabold text-primary" id="tr-d-val">0</span>
+</div>
+<input class="accent-primary" max="20" min="0" type="range" value="0" id="tr-d"/>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<label class="text-sm font-bold text-on-surface-variant uppercase tracking-wider">Yanlış Sayısı</label>
+<span class="text-lg font-extrabold text-error" id="tr-y-val">0</span>
+</div>
+<input class="accent-error" max="20" min="0" type="range" value="0" id="tr-y"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Matematik -->
+<div class="bg-surface-container-lowest p-6 rounded-3xl shadow-[0px_4px_20px_rgba(44,47,49,0.04)] border-t-4 border-secondary">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-12 h-12 rounded-2xl bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">function</span>
+</div>
+<h3 class="text-xl font-bold font-headline">Matematik</h3>
+</div>
+<div class="space-y-8">
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<label class="text-sm font-bold text-on-surface-variant uppercase tracking-wider">Doğru Sayısı</label>
+<span class="text-lg font-extrabold text-secondary" id="mat-d-val">0</span>
+</div>
+<input class="accent-secondary" max="20" min="0" type="range" value="0" id="mat-d"/>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<label class="text-sm font-bold text-on-surface-variant uppercase tracking-wider">Yanlış Sayısı</label>
+<span class="text-lg font-extrabold text-error" id="mat-y-val">0</span>
+</div>
+<input class="accent-error" max="20" min="0" type="range" value="0" id="mat-y"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Fen Bilimleri -->
+<div class="bg-surface-container-lowest p-6 rounded-3xl shadow-[0px_4px_20px_rgba(44,47,49,0.04)] border-t-4 border-tertiary">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-12 h-12 rounded-2xl bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">biotech</span>
+</div>
+<h3 class="text-xl font-bold font-headline">Fen Bilimleri</h3>
+</div>
+<div class="space-y-8">
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<label class="text-sm font-bold text-on-surface-variant uppercase tracking-wider">Doğru Sayısı</label>
+<span class="text-lg font-extrabold text-tertiary" id="fen-d-val">0</span>
+</div>
+<input class="accent-tertiary" max="20" min="0" type="range" value="0" id="fen-d"/>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<label class="text-sm font-bold text-on-surface-variant uppercase tracking-wider">Yanlış Sayısı</label>
+<span class="text-lg font-extrabold text-error" id="fen-y-val">0</span>
+</div>
+<input class="accent-error" max="20" min="0" type="range" value="0" id="fen-y"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Sosyal Bilgiler -->
+<div class="bg-surface-container-lowest p-6 rounded-3xl shadow-[0px_4px_20px_rgba(44,47,49,0.04)] border-t-4 border-primary-fixed-dim">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-12 h-12 rounded-2xl bg-primary-fixed-dim/10 flex items-center justify-center text-primary-fixed-dim">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">public</span>
+</div>
+<h3 class="text-xl font-bold font-headline">Sosyal Bilgiler</h3>
+</div>
+<div class="space-y-8">
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<label class="text-sm font-bold text-on-surface-variant uppercase tracking-wider">Doğru Sayısı</label>
+<span class="text-lg font-extrabold text-primary-fixed-dim" id="sos-d-val">0</span>
+</div>
+<input class="accent-primary-fixed-dim" max="20" min="0" type="range" value="0" id="sos-d"/>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<label class="text-sm font-bold text-on-surface-variant uppercase tracking-wider">Yanlış Sayısı</label>
+<span class="text-lg font-extrabold text-error" id="sos-y-val">0</span>
+</div>
+<input class="accent-error" max="20" min="0" type="range" value="0" id="sos-y"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Score Display Sidebar -->
+<aside class="space-y-6 lg:sticky lg:top-8">
+<div class="bg-surface-container-lowest p-8 rounded-[2.5rem] shadow-2xl relative overflow-hidden flex flex-col items-center text-center">
+<div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-primary via-secondary to-tertiary"></div>
+<span class="text-sm font-bold text-on-surface-variant uppercase tracking-[0.2em] mb-8">Tahmini Puanın</span>
+<div class="relative w-56 h-56 flex items-center justify-center mb-8">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-surface-container-low" cx="112" cy="112" fill="transparent" r="100" stroke="currentColor" stroke-width="12"></circle>
+<circle cx="112" cy="112" fill="transparent" r="100" stroke="url(#scoreGradient)" stroke-dasharray="628" stroke-dashoffset="628" id="progress-circle" stroke-linecap="round" stroke-width="12"></circle>
+<defs>
+<lineargradient id="scoreGradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" style="stop-color:#4e44d4"></stop>
+<stop offset="100%" style="stop-color:#702ae1"></stop>
+</lineargradient>
+</defs>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="text-6xl font-extrabold text-on-surface tracking-tighter" id="total-score">100</span>
+<span class="text-sm font-bold text-on-surface-variant mt-[-4px]">/ 500</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 w-full mb-8">
+<div class="bg-surface-container-low p-4 rounded-2xl">
+<span class="block text-xs font-bold text-on-surface-variant uppercase mb-1">Toplam Net</span>
+<span class="text-xl font-bold text-primary" id="total-net">0,00</span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-2xl">
+<span class="block text-xs font-bold text-on-surface-variant uppercase mb-1">Başarı</span>
+<span class="text-xl font-bold text-secondary" id="success-rate">%0</span>
+</div>
+</div>
+<button class="w-full py-4 px-8 rounded-full bg-hero-gradient text-on-primary font-bold text-lg shadow-lg hover:shadow-primary/20 transition-all active:scale-95">
+                        Sonucu Paylaş
+                    </button>
+</div>
+<!-- Info Card -->
+<div class="bg-secondary-container/30 p-6 rounded-3xl border border-secondary-container">
+<div class="flex items-start gap-4">
+<div class="text-secondary mt-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">info</span>
+</div>
+<div>
+<h4 class="font-bold text-on-secondary-container mb-2">Nasıl Hesaplanır?</h4>
+<p class="text-sm text-on-secondary-container/80 leading-relaxed">
+                                MEB standartlarına göre 3 yanlış 1 doğruyu götürür. Netleriniz ders katsayıları ile çarpılarak taban puan üzerine eklenir.
+                            </p>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-end px-4 pb-4 h-20 bg-white/70 backdrop-blur-xl shadow-[0px_-4px_20px_rgba(44,47,49,0.04)] rounded-t-3xl">
+<a class="flex flex-col items-center justify-center bg-[#4e44d4] text-white rounded-full p-3 mb-2 scale-110 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calculate</span>
+<span class="font-['Be_Vietnam_Pro'] text-[10px] font-semibold uppercase tracking-wider mt-1">Hesapla</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 p-2 hover:text-[#4e44d4] transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="font-['Be_Vietnam_Pro'] text-[10px] font-semibold uppercase tracking-wider mt-1">Sonuçlar</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 p-2 hover:text-[#4e44d4] transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-['Be_Vietnam_Pro'] text-[10px] font-semibold uppercase tracking-wider mt-1">İstatistik</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 p-2 hover:text-[#4e44d4] transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Be_Vietnam_Pro'] text-[10px] font-semibold uppercase tracking-wider mt-1">Profil</span>
+</a>
+</nav>
+<!-- Floating Action Button (FAB) -->
+<div class="fixed bottom-24 right-6 lg:right-12 z-40">
+<button class="w-16 h-16 rounded-full bg-primary text-on-primary shadow-[0px_20px_40px_rgba(44,47,49,0.06)] flex items-center justify-center hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-3xl">save</span>
+</button>
+</div>
+
+<script>
+const subjects = ['tr', 'mat', 'fen', 'sos'];
+const totalQuestions = 20;
+const baseScore = 100;
+const pointsPerNet = 5;
+
+function updateCalculations() {
+    let totalNet = 0;
+
+    subjects.forEach(s => {
+        const dInput = document.getElementById(`${s}-d`);
+        const yInput = document.getElementById(`${s}-y`);
+        const dVal = document.getElementById(`${s}-d-val`);
+        const yVal = document.getElementById(`${s}-y-val`);
+
+        if (!dInput || !yInput) return;
+
+        let d = parseInt(dInput.value);
+        let y = parseInt(yInput.value);
+
+        if (d + y > totalQuestions) {
+            y = totalQuestions - d;
+            yInput.value = y;
+        }
+
+        dVal.textContent = d;
+        yVal.textContent = y;
+
+        const net = d - (y / 3);
+        totalNet += net;
+    });
+
+    const finalScore = baseScore + (totalNet * pointsPerNet);
+    const success = (totalNet / (subjects.length * totalQuestions)) * 100;
+
+    document.getElementById('total-score').textContent = Math.round(finalScore);
+    document.getElementById('total-net').textContent = totalNet.toFixed(2).replace('.', ',');
+    document.getElementById('success-rate').textContent = `% ${Math.max(0, Math.round(success))}`;
+
+    const circle = document.getElementById('progress-circle');
+    if (circle) {
+        const radius = 100;
+        const circumference = 2 * Math.PI * radius;
+        const offset = circumference - (Math.max(0, finalScore - 100) / 400) * circumference;
+        circle.style.strokeDashoffset = offset;
+    }
+}
+
+subjects.forEach(s => {
+    const dInput = document.getElementById(`${s}-d`);
+    const yInput = document.getElementById(`${s}-y`);
+    if (dInput) dInput.addEventListener('input', updateCalculations);
+    if (yInput) yInput.addEventListener('input', updateCalculations);
+});
+
+updateCalculations();
+</script>
+</body></html>
